@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   --color-dark-elements: hsl(209 23% 22%);
   --color-dark-bg: hsl(207 26% 17%);
