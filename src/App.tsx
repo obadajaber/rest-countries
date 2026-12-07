@@ -1,11 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from 'react'
+import { getCountries } from './data/index'
+import type { Country } from './types/country'
 import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
 import RegionFilter from "./components/RegionFilter";
 
+
 export default function App() {
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("");
+  const [countries, setCountries] = useState<Country[]>([])
+
+  useEffect(() => {
+  getCountries()
+    .then((data) => setCountries(data))
+    .catch((error) => console.error(error))
+}, [])
 
   return (
     <div className="min-h-screen bg-light-bg dark:bg-dark-bg">

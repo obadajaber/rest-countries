@@ -1,4 +1,11 @@
 import type { Country } from '../types/country'
-import data from '../data.json'
 
-export const countries: Country[] = data
+export async function getCountries(): Promise<Country[]> {
+  const response = await fetch('http://localhost:3000/countries')
+
+  if (!response.ok) {
+    throw new Error('Failed to fetch countries')
+  }
+
+  return response.json()
+}
