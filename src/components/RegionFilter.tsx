@@ -6,7 +6,7 @@ type Props = {
   onChange: (region: string) => void;
 };
 
-const regions = ["Africa", "America", "Asia", "Europe", "Oceania"];
+const regions = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania']
 
 export default function RegionFilter({ value, onChange }: Props) {
   const [isOpen, setIsOpen] = useState(false);

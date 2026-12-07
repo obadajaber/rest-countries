@@ -17,6 +17,18 @@ export default function App() {
       .catch((error) => console.error(error));
   }, []);
 
+  const filteredCountries = countries.filter((country) => {
+  const matchesSearch = country.name
+    .toLowerCase()
+    .includes(search.trim().toLowerCase())
+
+  const matchesRegion = region
+    ? country.region === region
+    : true
+
+  return matchesSearch && matchesRegion
+})
+
   return (
     <div className="min-h-screen bg-light-bg dark:bg-dark-bg">
       <Header />
@@ -30,7 +42,7 @@ export default function App() {
           <RegionFilter value={region} onChange={setRegion} />
         </div>
 
-        <HomePage countries={countries} />
+        <HomePage countries={filteredCountries} />
       </main>
     </div>
   );
